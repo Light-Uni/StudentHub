@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/bg_screen">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" style="@style/Widget.Student.Toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:title="Hồ sơ sinh viên" app:navigationIcon="@drawable/ic_back" app:navigationContentDescription="@string/back" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:background="@drawable/bg_header" android:paddingHorizontal="24dp" android:paddingTop="8dp" android:paddingBottom="48dp">
+                <TextView android:id="@+id/initial" android:layout_width="88dp" android:layout_height="88dp" android:background="@drawable/avatar_background" android:gravity="center" android:textSize="30sp" android:textStyle="bold" android:textColor="@color/purple" android:importantForAccessibility="no" />
+                <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textAppearance="@style/Text.Student.HeaderTitle" />
+                <TextView android:id="@+id/subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:textColor="@color/on_purple" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-28dp" android:orientation="vertical" android:background="@drawable/bg_sheet" android:padding="24dp">
+                <TextView android:id="@+id/info" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/neutral" android:lineSpacingExtra="8dp" android:textIsSelectable="true" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/edit" style="@style/Widget.Student.Button.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Sửa hồ sơ" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/delete" style="@style/Widget.Student.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Xóa sinh viên" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/certificates" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/purple" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/addCertificate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Thêm chứng chỉ" app:icon="@drawable/ic_add" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/transfer" style="@style/Widget.Student.Button.Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nhập / xuất chứng chỉ" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" />
+                <TextView android:id="@+id/state" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:textAppearance="@style/Text.Student.Body" android:accessibilityLiveRegion="polite" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/certificates" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
